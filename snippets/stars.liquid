@@ -1,0 +1,9 @@
+{%- liquid
+  assign rating = rating | default: 5
+  assign rounded = rating | round
+-%}
+<span class="stars{% if class != blank %} {{ class }}{% endif %}">
+  <span class="stars__glyphs" aria-hidden="true">{%- for i in (1..5) -%}{%- if i <= rounded -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span>
+  <span class="visually-hidden">Rated {{ rating }} out of 5 stars</span>
+  {%- if show_value -%}<b class="stars__value">{{ rating }}</b>{%- endif -%}
+</span>

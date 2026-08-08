@@ -1,0 +1,37 @@
+<site-header class="header" id="site-header">
+  <div class="navpill glass">
+    {% render 'brand-lockup' %}
+    <nav class="nav" aria-label="Main">
+      {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+    </nav>
+    <div class="navtools">
+      {%- if section.settings.show_search -%}<a class="ico hide-s" href="{{ routes.search_url }}" aria-label="Search">{% render 'icon', name: 'search' %}</a>{%- endif -%}
+      {%- if section.settings.show_account and shop.customer_accounts_enabled -%}<a class="ico hide-s" href="{{ routes.account_url }}" aria-label="Account">{% render 'icon', name: 'user' %}</a>{%- endif -%}
+      <a class="ico" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} items">{% render 'icon', name: 'cart' %}<span class="dot" data-cart-count aria-live="polite">{{ cart.item_count }}</span></a>
+      <button class="ico burger" type="button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ 'general.accessibility.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+    </div>
+  </div>
+</site-header>
+<mobile-menu class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mobile-menu__overlay"></div>
+  <div class="mobile-menu__panel">
+    <div class="mobile-menu__head">
+      {% render 'brand-lockup', size: 'sm' %}
+      <button class="ico" type="button" data-mobile-menu-close aria-label="{{ 'general.accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <nav aria-label="Mobile">
+      {%- for link in section.settings.menu.links -%}<a class="mobile-menu__link" href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+    </nav>
+  </div>
+</mobile-menu>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "checkbox", "id": "show_account", "label": "Show account", "default": true }
+  ]
+}
+{% endschema %}

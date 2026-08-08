@@ -1,0 +1,19 @@
+<section class="sec not-found">
+  <div class="wrap">
+    <div class="glass sec-pad not-found__inner">
+      <h1 class="d1">404</h1>
+      <p class="lede not-found__lede">This page has been cleaned away. Let's get you back home.</p>
+      {% render 'button', label: 'Back to home', url: routes.root_url, style: 'primary', icon: 'arrow-right' %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .not-found { padding-top: 90px; min-height: 70svh; display: flex; align-items: center; }
+  .not-found__inner { text-align: center; }
+  .not-found__lede { margin: 12px auto 22px; }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

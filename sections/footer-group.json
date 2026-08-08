@@ -1,0 +1,22 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "sticky-cta": {
+      "type": "sticky-cta",
+      "settings": { "enabled": true, "line_1": "Pick any 3, pay \u20b9499", "line_2": "Free shipping, always", "button_label": "Build bundle" }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand": { "type": "brand" },
+        "shop": { "type": "menu", "settings": { "heading": "Shop" } },
+        "about": { "type": "menu", "settings": { "heading": "About" } },
+        "contact": { "type": "contact" }
+      },
+      "block_order": ["brand", "shop", "about", "contact"],
+      "settings": { "copyright": "All rights reserved." }
+    }
+  },
+  "order": ["sticky-cta", "footer"]
+}

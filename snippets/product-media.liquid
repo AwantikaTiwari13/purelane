@@ -1,0 +1,37 @@
+{%- liquid
+  assign media = image
+  if media == blank and product != blank
+    assign media = product.featured_image
+  endif
+  assign render_height = render_height | default: 200
+  if media != blank
+    assign base_width = render_height | times: media.aspect_ratio | round
+    if base_width < 1
+      assign base_width = 100
+    endif
+    assign w1 = base_width
+    assign w2 = base_width | times: 1.5 | round
+    assign w3 = base_width | times: 2
+    assign w4 = base_width | times: 3
+  endif
+  assign alt_text = alt
+  if alt_text == blank
+    assign alt_text = media.alt
+  endif
+  if alt_text == blank and product != blank
+    assign alt_text = product.title
+  endif
+  assign img_class = 'pimg'
+  if class != blank
+    assign img_class = img_class | append: ' ' | append: class
+  endif
+  assign placeholder_icon_name = placeholder_icon | default: 'leaf'
+-%}
+{%- if media != blank -%}
+  {%- capture widths -%}{{ w1 }}{% if w2 <= media.width %},{{ w2 }}{% endif %}{% if w3 <= media.width %},{{ w3 }}{% endif %}{% if w4 <= media.width %},{{ w4 }}{% endif %}{%- endcapture -%}
+  {{ media | image_url: width: w4 | image_tag: loading: loading | default: 'lazy', fetchpriority: fetch_priority, decoding: 'async', widths: widths, sizes: sizes | default: '200px', alt: alt_text, class: img_class }}
+{%- else -%}
+  <span class="pimg pimg--placeholder{% if class != blank %} {{ class }}{% endif %}{% if wrapper_class != blank %} {{ wrapper_class }}{% endif %}" role="img" aria-label="{{ alt_text | default: 'Product image coming soon' | escape }}">
+    {% render 'icon', name: placeholder_icon_name %}
+  </span>
+{%- endif -%}

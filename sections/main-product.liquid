@@ -1,0 +1,66 @@
+<section class="sec product-main">
+  <div class="wrap">
+    <div class="product-main__grid">
+      <div class="product-main__media">
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 900px) 92vw, 520px', widths: '400,600,900,1200', class: 'product-main__img' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg product-main__img' }}
+        {%- endif -%}
+        {%- if product.media.size > 1 -%}
+          <div class="product-main__thumbs">
+            {%- for media in product.media limit: 6 -%}
+              {{ media | image_url: width: 120 | image_tag: loading: 'lazy', widths: '80,120', class: 'product-main__thumb', alt: media.alt | default: product.title }}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="glass sec-pad product-main__info">
+        <h1 class="d2">{{ product.title }}</h1>
+        <div class="product-main__price">
+          {% render 'price', variant: 'card', price: product.price, compare_at_price: product.compare_at_price, show_savings: 'percent' %}
+        </div>
+        {%- form 'product', product -%}
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <div class="product-main__option">
+                <label for="option-{{ option.position }}-{{ section.id }}">{{ option.name }}</label>
+                <select id="option-{{ option.position }}-{{ section.id }}" name="options[{{ option.name | escape }}]" class="product-main__select">
+                  {%- for value in option.values -%}
+                    <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" class="btn btn-primary btn--full" {% unless product.available %}disabled{% endunless %}>
+            {%- if product.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+          </button>
+        {%- endform -%}
+        {%- if product.description != blank -%}<div class="product-main__desc rte">{{ product.description }}</div>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .product-main__grid { display: grid; grid-template-columns: 1fr; gap: 24px; padding-top: 60px; }
+  .product-main__img { width: 100%; border-radius: var(--r); }
+  .product-main__thumbs { display: flex; gap: 8px; margin-top: 10px; }
+  .product-main__thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; border: 1px solid var(--g-line-2); }
+  .product-main__price { margin: 14px 0 20px; }
+  .product-main__price strong { font-family: 'Outfit', sans-serif; font-size: 26px; color: var(--surface); }
+  .product-main__price s { color: var(--paper-3); margin-left: 8px; }
+  .product-main__option { margin-bottom: 14px; }
+  .product-main__option label { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-3); margin-bottom: 6px; }
+  .product-main__select { width: 100%; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--g-line); background: rgba(255, 255, 255, .6); font-family: inherit; }
+  .product-main__info .btn { margin: 8px 0 20px; }
+  .product-main__desc { color: var(--paper-2); font-size: 14.5px; line-height: 1.7; }
+  .product-main__desc p { margin-bottom: 12px; }
+  @media (min-width: 900px) { .product-main__grid { grid-template-columns: 1.1fr .9fr; align-items: start; } }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Product", "settings": [] }
+{% endschema %}

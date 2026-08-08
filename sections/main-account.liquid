@@ -1,0 +1,53 @@
+<section class="sec customer-sec">
+  <div class="wrap">
+    <div class="panel-head panel-head--center"><h1 class="d2">My account</h1></div>
+    <div class="account-grid">
+      <div class="glass sec-pad">
+        <h2 class="account__h">Order history</h2>
+        {%- paginate customer.orders by 12 -%}
+          {%- if customer.orders.size > 0 -%}
+            <ul class="account__orders">
+              {%- for order in customer.orders -%}
+                <li class="account__order">
+                  <a href="{{ order.customer_url }}">{{ order.name }}</a>
+                  <span>{{ order.created_at | date: '%d %b %Y' }}</span>
+                  <span>{{ order.financial_status_label }}</span>
+                  <strong>{{ order.total_price | money }}</strong>
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- if paginate.pages > 1 -%}<nav class="collection-main__pager" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
+          {%- else -%}
+            <p class="account__empty">You haven't placed any orders yet.</p>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+      <div class="glass sec-pad">
+        <h2 class="account__h">Account details</h2>
+        <p class="account__name">{{ customer.name }}</p>
+        {%- if customer.default_address -%}<div class="account__address">{{ customer.default_address | format_address }}</div>{%- endif -%}
+        <a href="{{ routes.account_addresses_url }}" class="btn btn-ghost btn-sm">Manage addresses</a>
+        <a href="{{ routes.account_logout_url }}" class="account__logout">Log out</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .customer-sec { padding-top: 60px; }
+  .account-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .account__h { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--surface); margin-bottom: 16px; }
+  .account__orders { list-style: none; }
+  .account__order { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--g-line-2); font-size: 13px; color: var(--paper-2); }
+  .account__order a { color: var(--accent); font-weight: 700; }
+  .account__order strong { margin-left: auto; color: var(--surface); font-family: 'Outfit', sans-serif; }
+  .account__empty { color: var(--paper-3); }
+  .account__name { color: var(--surface); font-weight: 600; margin-bottom: 10px; }
+  .account__address { color: var(--paper-2); font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+  .account__logout { display: inline-block; margin-top: 14px; color: var(--paper-3); text-decoration: underline; font-size: 13px; }
+  @media (min-width: 760px) { .account-grid { grid-template-columns: 1.4fr 1fr; } }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Account", "settings": [] }
+{% endschema %}

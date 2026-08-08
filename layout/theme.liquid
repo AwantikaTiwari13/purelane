@@ -1,0 +1,103 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="{{ settings.color_scene_base }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="{{ 'outfit-latin-800.woff2' | asset_url }}">
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="{{ 'inter-latin-400.woff2' | asset_url }}">
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'ambience.css' | asset_url | stylesheet_tag }}
+    {{ 'chrome.css' | asset_url | stylesheet_tag }}
+
+    <style>
+      :root {
+        --ink: {{ settings.color_page }};
+        --brand: {{ settings.color_brand }};
+        --scene-base: {{ settings.color_scene_base }};
+        --surface: {{ settings.color_heading }};
+        --paper: {{ settings.color_body }};
+        --paper-2: {{ settings.color_body | color_modify: 'alpha', 0.78 }};
+        --paper-3: {{ settings.color_body | color_modify: 'alpha', 0.56 }};
+        --accent: {{ settings.color_accent }};
+        --accent-2: {{ settings.color_accent_strong }};
+        --leaf: {{ settings.color_leaf }};
+        --leaf-lt: {{ settings.color_leaf_light }};
+        --btn-primary-a: {{ settings.color_button_primary_start }};
+        --btn-primary-b: {{ settings.color_button_primary_end }};
+        --btn-primary-ink: {{ settings.color_button_primary_text }};
+        --btn-ghost-ink: {{ settings.color_button_ghost_text }};
+        --btn-ghost-line: {{ settings.color_brand | color_modify: 'alpha', 0.22 }};
+        --g-line: {{ settings.color_brand | color_modify: 'alpha', 0.16 }};
+        --g-line-2: {{ settings.color_brand | color_modify: 'alpha', 0.13 }};
+        --maxw: {{ settings.layout_max_width }}px;
+        --sec-y: {{ settings.section_spacing }}px;
+        --r: {{ settings.corner_radius }}px;
+        --scene-1: {{ settings.scene_1 }};
+        --scene-2: {{ settings.scene_2 }};
+        --scene-3: {{ settings.scene_3 }};
+        --scene-4: {{ settings.scene_4 }};
+        --water-opacity: {{ settings.water_opacity | divided_by: 100.0 }};
+      }
+
+      @media (max-width: 760px) {
+        :root {
+          --sec-y: {{ settings.section_spacing_mobile }}px;
+        }
+      }
+    </style>
+
+    <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'hero-carousel.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'product-rotator.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'chrome.js' | asset_url }}" defer="defer"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body
+    class="template-{{ request.page_type | handle }}"
+    {% if settings.show_progress_rail %}data-progress-rail{% endif %}
+  >
+    <a class="skip-link visually-hidden" href="#MainContent">
+      {{ 'general.accessibility.skip_to_content' | t }}
+    </a>
+
+    {%- render 'ambience' -%}
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+  </body>
+</html>

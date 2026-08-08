@@ -1,0 +1,85 @@
+<section class="sec" data-scene="{{ section.settings.scene_depth }}">
+  <div class="wrap">
+    {%- if section.settings.layout == 'inline' -%}
+      <div class="glass trust">
+        <div class="bgrid bgrid--inline bgrid--cols-{{ section.settings.columns }}">
+          {%- for block in section.blocks -%}
+            <div class="rv" {{ block.shopify_attributes }}>
+              {% render 'card-editorial', icon: block.settings.icon, heading: block.settings.heading, body: block.settings.body, layout: 'inline', icon_style: 'bare' %}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- else -%}
+      <div class="glass sec-pad">
+        {% render 'panel-head', kicker: section.settings.kicker, heading: section.settings.heading, body: section.settings.body %}
+        <div class="bgrid bgrid--stacked bgrid--cols-{{ section.settings.columns }}">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign delay = ''
+              if forloop.index == 2
+                assign delay = ' rv-d1'
+              elsif forloop.index == 3
+                assign delay = ' rv-d2'
+              elsif forloop.index >= 4
+                assign delay = ' rv-d3'
+              endif
+            -%}
+            <div class="rv{{ delay }}" {{ block.shopify_attributes }}>
+              {% render 'card-editorial', icon: block.settings.icon, heading: block.settings.heading, body: block.settings.body, layout: 'stacked', icon_style: 'ring' %}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .bgrid { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .bgrid--stacked { gap: 20px 16px; }
+  .bgrid--inline { gap: 2px; padding: 6px; }
+  .trust { padding: 6px; }
+  .edt--stacked { text-align: center; }
+  .edt--stacked .edt__icon { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 30%, rgba(255, 255, 255, .8), rgba(222, 212, 240, .4)); color: var(--leaf); }
+  .edt--stacked .edt__icon svg { width: 26px; height: 26px; }
+  .edt--stacked .edt__h { font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--surface); margin-bottom: 7px; }
+  .edt--stacked .edt__b { font-size: 12.2px; color: var(--paper-2); }
+  .edt--inline { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+  .edt--inline .edt__icon { color: var(--leaf); flex: 0 0 auto; }
+  .edt--inline .edt__icon svg { width: 26px; height: 26px; }
+  .edt--inline .edt__h { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--paper-2); line-height: 1.32; }
+  .edt--inline .edt__b { display: none; }
+  @media (min-width: 820px) { .bgrid--inline.bgrid--cols-4 { grid-template-columns: repeat(4, 1fr); } .bgrid--inline.bgrid--cols-3 { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 880px) { .bgrid--stacked.bgrid--cols-4 { grid-template-columns: repeat(4, 1fr); } .bgrid--stacked.bgrid--cols-3 { grid-template-columns: repeat(3, 1fr); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Benefit grid",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "options": [ { "value": "stacked", "label": "Stacked cards" }, { "value": "inline", "label": "Compact trust bar" } ], "default": "stacked" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Why bundle" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Buy more, save more, waste less" },
+    { "type": "richtext", "id": "body", "label": "Body" },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 4, "step": 1, "default": 4 },
+    { "type": "select", "id": "scene_depth", "label": "Background scene", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ], "default": "4" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "wallet", "label": "Wallet" }, { "value": "box", "label": "Box" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "truck", "label": "Truck" }, { "value": "leaf", "label": "Leaf" }, { "value": "recycle", "label": "Recycle" }, { "value": "shield-check", "label": "Shield" }, { "value": "globe", "label": "Globe" } ], "default": "wallet" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Save up to 45%" },
+        { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Bundle pricing beats buying each product on its own.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Benefit grid", "blocks": [ { "type": "benefit", "settings": { "icon": "wallet", "heading": "Save up to 45%" } }, { "type": "benefit", "settings": { "icon": "box", "heading": "One flat price", "body": "<p>No surprises at checkout, ever.</p>" } }, { "type": "benefit", "settings": { "icon": "sparkle", "heading": "Curated by experts", "body": "<p>Combinations that actually work together.</p>" } }, { "type": "benefit", "settings": { "icon": "truck", "heading": "Free shipping always", "body": "<p>On every bundle, across India.</p>" } } ] },
+    { "name": "Trust bar", "settings": { "layout": "inline" }, "blocks": [ { "type": "benefit", "settings": { "icon": "leaf", "heading": "Plant derived formulas" } }, { "type": "benefit", "settings": { "icon": "recycle", "heading": "Recyclable packaging" } }, { "type": "benefit", "settings": { "icon": "shield-check", "heading": "Safe for kids & pets" } }, { "type": "benefit", "settings": { "icon": "globe", "heading": "Made in India" } } ] }
+  ]
+}
+{% endschema %}

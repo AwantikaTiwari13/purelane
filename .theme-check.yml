@@ -1,0 +1,47 @@
+# Theme Check — https://shopify.dev/docs/themes/tools/theme-check
+root: .
+
+extends: :default
+
+ignore:
+  - node_modules/**
+  - .git/**
+  - .github/**
+
+TemplateLength:
+  enabled: true
+  max_length: 400
+
+AssetSizeCSS:
+  enabled: true
+  threshold_in_bytes: 120000
+
+AssetSizeJavaScript:
+  enabled: false
+
+UndefinedObject:
+  enabled: true
+
+MissingTemplate:
+  enabled: true
+
+ValidSchema:
+  enabled: true
+
+ValidJSON:
+  enabled: true
+
+DeprecatedFilter:
+  enabled: true
+
+RequiredLayoutThemeObject:
+  enabled: true
+
+ImgLazyLoading:
+  enabled: true
+
+ImgWidthAndHeight:
+  enabled: true
+
+RemoteAsset:
+  enabled: true

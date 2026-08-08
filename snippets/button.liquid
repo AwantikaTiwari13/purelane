@@ -1,0 +1,27 @@
+{%- liquid
+  assign style = style | default: 'primary'
+  assign classes = 'btn btn-' | append: style
+  if size == 'sm'
+    assign classes = classes | append: ' btn-sm'
+  endif
+  if full_width
+    assign classes = classes | append: ' btn--full'
+  endif
+  if class != blank
+    assign classes = classes | append: ' ' | append: class
+  endif
+  assign icon_stroke = icon_stroke | default: 2.2
+-%}
+{%- if label != blank -%}
+  {%- if url != blank -%}
+    <a class="{{ classes }}" href="{{ url }}" {% if aria_label != blank %}aria-label="{{ aria_label | escape }}"{% endif %}>
+      {{- label | escape -}}
+      {%- if icon != blank %}{% render 'icon', name: icon, stroke_width: icon_stroke %}{% endif -%}
+    </a>
+  {%- else -%}
+    <button class="{{ classes }}" type="{{ type | default: 'button' }}" {% if aria_label != blank %}aria-label="{{ aria_label | escape }}"{% endif %}>
+      {{- label | escape -}}
+      {%- if icon != blank %}{% render 'icon', name: icon, stroke_width: icon_stroke %}{% endif -%}
+    </button>
+  {%- endif -%}
+{%- endif -%}

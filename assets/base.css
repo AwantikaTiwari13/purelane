@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Purelane — base.css
+   Ported from the prototype (Version 2 light palette resolved in place).
+   Version 1 dark palette, the PDP block, dead .voice rules, superseded
+   .hero-prod overrides and the duplicate .proof grid are not carried across.
+   Every breakpoint, timing, size and spacing value is preserved verbatim.
+   Colour/layout/ambience tokens are emitted by layout/theme.liquid.
+   ========================================================================== */
+
+/* 1. FONTS ---------------------------------------------------------------- */
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url("outfit-latin-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url("outfit-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap; src: url("outfit-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 800; font-display: swap; src: url("outfit-latin-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url("outfit-latinext-500.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url("outfit-latinext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap; src: url("outfit-latinext-700.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 800; font-display: swap; src: url("outfit-latinext-800.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url("inter-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url("inter-latin-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url("inter-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url("inter-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url("inter-latinext-400.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url("inter-latinext-500.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url("inter-latinext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url("inter-latinext-700.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* 2. STATIC TOKENS -------------------------------------------------------- */
+:root {
+  --ink: #f4f0fb;
+  --brand: #4b3a8f;
+  --scene-base: #eee7fb;
+  --surface: #17102b;
+  --paper: #241a3d;
+  --paper-2: rgba(36, 26, 61, .78);
+  --paper-3: rgba(36, 26, 61, .56);
+  --accent: #b8701c;
+  --accent-2: #c9761d;
+  --leaf: #4f7d10;
+  --leaf-lt: #7a9c1e;
+  --btn-primary-a: #00706a;
+  --btn-primary-b: #004b46;
+  --btn-primary-ink: #f4fdf6;
+  --btn-ghost-ink: #01423b;
+  --btn-ghost-line: rgba(75, 58, 143, .22);
+  --g-line: rgba(75, 58, 143, .16);
+  --g-line-2: rgba(75, 58, 143, .13);
+  --maxw: 1180px;
+  --sec-y: 34px;
+  --r: 26px;
+  --deep: #e2daf3;
+  --brand-lt: #6b55b8;
+  --r-sm: 16px;
+  --g-bg: linear-gradient(158deg, rgba(255, 255, 255, .80), rgba(236, 230, 247, .56) 58%, rgba(222, 212, 240, .50));
+  --g-shadow: 0 22px 54px rgba(58, 44, 112, .13);
+  --g-inset: inset 0 1px 0 rgba(255, 255, 255, .92);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* 3. RESET ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--ink); color: var(--paper); line-height: 1.62; -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: 74px; }
+@media (min-width: 960px) { body { padding-bottom: 0; } }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; border-radius: 6px; }
+
+/* 4. TYPE SCALE ----------------------------------------------------------- */
+.d1, .d2, .d3, .d4 { font-family: 'Outfit', system-ui, sans-serif; text-transform: uppercase; letter-spacing: -.018em; font-weight: 800; line-height: .87; color: var(--surface); }
+.d1 { font-size: clamp(48px, 8.6vw, 112px); }
+.d2 { font-size: clamp(30px, 4.6vw, 54px); line-height: .94; }
+.d3 { font-size: clamp(21px, 2.5vw, 30px); line-height: 1.04; font-weight: 700; letter-spacing: -.01em; }
+.d4 { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.14; font-weight: 700; letter-spacing: .005em; }
+.lime { color: var(--accent); }
+.lede { font-size: clamp(15px, 1.35vw, 17.5px); color: var(--paper-2); max-width: 44ch; }
+.body-s { font-size: 14.5px; color: var(--paper-2); line-height: 1.66; }
+.kicker { font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--paper-3); }
+
+/* 5. LAYOUT PRIMITIVES ---------------------------------------------------- */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 18px; }
+main { position: relative; z-index: 2; }
+.sec { position: relative; padding: var(--sec-y) 0; }
+.sec-pad { padding: clamp(26px, 3.4vw, 40px); }
+
+/* 6. GLASS SURFACES ------------------------------------------------------- */
+.glass { background: var(--g-bg); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); border: 1px solid var(--g-line); border-radius: var(--r); box-shadow: var(--g-shadow), var(--g-inset); position: relative; overflow: hidden; }
+.glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(115deg, rgba(255, 255, 255, .55), transparent 32%, transparent 74%, rgba(201, 118, 29, .06)); }
+.glass-2 { background: linear-gradient(158deg, rgba(255, 255, 255, .66), rgba(236, 230, 247, .44)); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid var(--g-line-2); border-radius: var(--r); box-shadow: 0 16px 38px rgba(58, 44, 112, .10), inset 0 1px 0 rgba(255, 255, 255, .86); position: relative; overflow: hidden; }
+
+/* 7. BUTTONS -------------------------------------------------------------- */
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px; border-radius: 999px; font-size: 12.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; transition: .35s var(--ease); white-space: nowrap; }
+.btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.btn-primary { background: linear-gradient(135deg, var(--btn-primary-a), var(--btn-primary-b)); color: var(--btn-primary-ink); box-shadow: 0 12px 26px rgba(0, 80, 74, .26), inset 0 1px 0 rgba(255, 255, 255, .22); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(0, 80, 74, .32), inset 0 1px 0 rgba(255, 255, 255, .28); }
+.btn-ghost { background: rgba(255, 255, 255, .66); border: 1px solid var(--btn-ghost-line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--btn-ghost-ink); }
+.btn-ghost:hover { background: rgba(255, 255, 255, .9); transform: translateY(-2px); }
+.btn-sm { height: 38px; padding: 0 18px; font-size: 11px; letter-spacing: .14em; }
+.btn--full { width: 100%; justify-content: center; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* 8. REVEAL --------------------------------------------------------------- */
+.rv { opacity: 0; transform: translateY(30px); filter: blur(7px); transition: opacity .95s var(--ease), transform .95s var(--ease), filter .95s var(--ease); transition-delay: var(--rv-delay, 0s); }
+.rv.in { opacity: 1; transform: none; filter: none; }
+.rv-d1 { --rv-delay: .09s; }
+.rv-d2 { --rv-delay: .18s; }
+.rv-d3 { --rv-delay: .27s; }
+.rv-d4 { --rv-delay: .36s; }
+.rv-d5 { --rv-delay: .45s; }
+
+/* 9. SHARED UTILITIES ----------------------------------------------------- */
+.chip { display: inline-block; font-style: normal; font-weight: 800; text-transform: uppercase; border-radius: 999px; border: 1px solid transparent; }
+.card-lift { transition: .4s var(--ease); }
+.card-lift:hover { transform: translateY(-5px); }
+
+.rule { display: flex; align-items: center; gap: 13px; margin: 0 0 20px; max-width: 270px; }
+.rule i { height: 1px; flex: 1; background: linear-gradient(90deg, rgba(75, 58, 143, .34), transparent); }
+.rule svg { width: 16px; height: 16px; color: var(--accent); flex: 0 0 auto; }
+
+.panel-head { margin-bottom: 26px; }
+.panel-head--center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.panel-head--center .rule { margin: 12px auto 0; justify-content: center; max-width: 240px; }
+.panel-head--center .rule i:first-child { background: linear-gradient(90deg, transparent, rgba(75, 58, 143, .34)); }
+.panel-head .kicker { margin-bottom: 12px; }
+.panel-head .lede { margin-top: 14px; max-width: 52ch; }
+.panel-head--center .lede { text-align: center; }
+
+.stars { display: inline-flex; align-items: center; gap: 5px; }
+.stars__value { color: var(--accent); font-weight: 700; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip-link:focus { position: fixed !important; top: 12px; left: 12px; z-index: 100; width: auto; height: auto; margin: 0; padding: 10px 18px; overflow: visible; clip: auto; clip-path: none; border-radius: 999px; background: var(--btn-primary-a); color: var(--btn-primary-ink); font-size: 12.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+
+/* 10. PRODUCT MEDIA ------------------------------------------------------- */
+.pimg { display: block; flex: 0 0 auto; width: auto; max-width: none; object-fit: contain; object-position: center bottom; }
+
+/* 11. MOBILE -------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .glass { backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+  .glass-2 { backdrop-filter: blur(12px) saturate(130%); -webkit-backdrop-filter: blur(12px) saturate(130%); }
+  .sec-pad { padding: 22px 18px; }
+  .d1 { font-size: clamp(44px, 13.5vw, 64px); }
+}
+
+/* 12. REDUCED MOTION ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .rv { opacity: 1; transform: none; filter: none; }
+  html { scroll-behavior: auto; }
+}

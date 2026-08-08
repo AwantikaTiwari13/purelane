@@ -1,0 +1,34 @@
+/* ==========================================================================
+   Ambience — fixed background. Layout-level; loaded once via theme.liquid.
+   ========================================================================== */
+.scenes { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.scenes--static { background: var(--scene-base); }
+.scene { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s ease; }
+.scene.on { opacity: 1; }
+.s1 { background: var(--scene-1); }
+.s2 { background: var(--scene-2); }
+.s3 { background: var(--scene-3); }
+.s4 { background: var(--scene-4); }
+.water { position: absolute; inset: 0; opacity: var(--water-opacity, 1); transition: opacity 1.2s ease; }
+.wl { position: absolute; inset: -14% -10%; width: 120%; height: 128%; will-change: transform; translate: var(--px, 0) var(--py, 0); }
+.wl-a { mix-blend-mode: soft-light; opacity: 1; animation: drift-a 34s linear infinite; }
+.wl-a .sv { filter: contrast(1.25); }
+.wl-b { mix-blend-mode: overlay; opacity: .66; animation: drift-b 23s linear infinite; }
+.wl-c { mix-blend-mode: overlay; opacity: .6; animation: shaft-sway 19s ease-in-out infinite; }
+.wl-s { mix-blend-mode: overlay; opacity: .72; transform-origin: 50% 0; animation: surface 11s ease-in-out infinite; }
+@keyframes drift-a { 0% { transform: translate(0, 0) scale(1.06); } 50% { transform: translate(3%, -2%) scale(1.13); } 100% { transform: translate(0, 0) scale(1.06); } }
+@keyframes drift-b { 0% { transform: translate(0, 0) scale(1.08); } 50% { transform: translate(-3%, 2%) scale(1.14); } 100% { transform: translate(0, 0) scale(1.08); } }
+@keyframes shaft-sway { 0% { transform: skewX(0deg); opacity: .34; } 50% { transform: skewX(2.4deg); opacity: .6; } 100% { transform: skewX(0deg); opacity: .34; } }
+@keyframes surface { 0% { transform: scaleY(1); opacity: .5; } 50% { transform: scaleY(1.12); opacity: .72; } 100% { transform: scaleY(1); opacity: .5; } }
+.scenes[data-d="1"] .water { opacity: calc(1 * var(--water-opacity, 1)); }
+.scenes[data-d="2"] .water { opacity: calc(.9 * var(--water-opacity, 1)); }
+.scenes[data-d="3"] .water { opacity: calc(.76 * var(--water-opacity, 1)); }
+.scenes[data-d="4"] .water { opacity: calc(.58 * var(--water-opacity, 1)); }
+.scenes[data-d="1"] .wl-s { opacity: .72; }
+.scenes[data-d="2"] .wl-s, .scenes[data-d="3"] .wl-s, .scenes[data-d="4"] .wl-s { opacity: 0; }
+.bub { position: absolute; inset: 0; overflow: hidden; }
+.bub span { position: absolute; bottom: -6%; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; border: 1px solid rgba(255, 255, 255, .5); background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .9), rgba(255, 255, 255, .1) 60%, transparent); opacity: 0; animation: rise var(--dur) linear var(--dly) infinite; }
+@keyframes rise { 0% { transform: translateY(0) translateX(0); opacity: 0; } 12% { opacity: .7; } 88% { opacity: .5; } 100% { transform: translateY(-116vh) translateX(var(--drift)); opacity: 0; } }
+.vig { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 30%, transparent 55%, rgba(36, 26, 61, .10) 100%), linear-gradient(180deg, transparent 70%, rgba(36, 26, 61, .12) 100%); }
+@media (max-width: 760px) { .wl-b, .bub { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wl-a, .wl-b, .wl-c, .wl-s, .bub span { animation: none; } .scene { transition: opacity .2s ease; } }

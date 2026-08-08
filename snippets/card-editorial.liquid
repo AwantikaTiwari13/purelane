@@ -1,0 +1,11 @@
+{%- liquid
+  assign layout = layout | default: 'stacked'
+  assign icon_style = icon_style | default: 'ring'
+-%}
+<div class="edt edt--{{ layout }}">
+  <span class="edt__icon edt__icon--{{ icon_style }}">{% render 'icon', name: icon %}</span>
+  <div class="edt__text">
+    {%- if heading != blank -%}<h3 class="edt__h">{{ heading | escape }}</h3>{%- endif -%}
+    {%- if body != blank -%}<p class="edt__b">{{ body }}</p>{%- endif -%}
+  </div>
+</div>

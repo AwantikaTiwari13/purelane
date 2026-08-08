@@ -1,0 +1,80 @@
+{
+  "settings_schema": {
+    "brand": {
+      "name": "Brand",
+      "settings": {
+        "logo": { "label": "Logo" },
+        "favicon": { "label": "Favicon" },
+        "brand_name": { "label": "Brand name" },
+        "brand_tagline": { "label": "Tagline" }
+      }
+    },
+    "colours": {
+      "name": "Colours",
+      "paragraph": "These colours drive the whole storefront. Glass panels, borders and translucent text tints are derived automatically from the values below.",
+      "headers": {
+        "surfaces": "Surfaces",
+        "text": "Text",
+        "accents": "Accents"
+      },
+      "settings": {
+        "color_page": { "label": "Page background", "info": "Sits behind the animated background layer." },
+        "color_brand": { "label": "Brand", "info": "Also tints every glass panel border." },
+        "color_heading": { "label": "Headings" },
+        "color_body": { "label": "Body text", "info": "Secondary and muted text are generated from this at 78% and 56% opacity." },
+        "color_accent": { "label": "Accent", "info": "Prices, kickers, focus highlights and chip text." },
+        "color_accent_strong": { "label": "Accent, strong" },
+        "color_leaf": { "label": "Icon green", "info": "Icons, tick marks and the keyboard focus ring." },
+        "color_leaf_light": { "label": "Rating star green" }
+      }
+    },
+    "buttons": {
+      "name": "Buttons",
+      "paragraph": "Primary buttons use a two-stop gradient. Ghost buttons are translucent and inherit the brand colour for their border.",
+      "headers": {
+        "primary": "Primary button",
+        "ghost": "Ghost button"
+      },
+      "settings": {
+        "color_button_primary_start": { "label": "Gradient start" },
+        "color_button_primary_end": { "label": "Gradient end" },
+        "color_button_primary_text": { "label": "Text" },
+        "color_button_ghost_text": { "label": "Text", "info": "The border is derived from your brand colour." }
+      }
+    },
+    "layout": {
+      "name": "Layout",
+      "paragraph": "Controls page width, vertical rhythm and corner rounding across every section.",
+      "headers": {
+        "rhythm": "Vertical rhythm",
+        "corners": "Corners",
+        "navigation": "Navigation"
+      },
+      "settings": {
+        "layout_max_width": { "label": "Content width" },
+        "section_spacing": { "label": "Space between sections", "info": "Applied above and below every section on desktop." },
+        "section_spacing_mobile": { "label": "Space between sections, mobile" },
+        "corner_radius": { "label": "Panel corner radius", "info": "Applies to glass panels and cards." },
+        "show_progress_rail": { "label": "Show scroll progress rail", "info": "A vertical dot indicator on screens wider than 1180px." }
+      }
+    },
+    "ambience": {
+      "name": "Motion and ambience",
+      "paragraph": "The animated background is shared by every page. It sits behind all content and never receives clicks.",
+      "headers": {
+        "scenes": "Scene gradients",
+        "motion": "Motion"
+      },
+      "settings": {
+        "ambience_enabled": { "label": "Enable animated background", "info": "Turning this off leaves a plain background colour. All motion respects the visitor's reduced-motion preference regardless of this setting." },
+        "color_scene_base": { "label": "Base colour", "info": "Shown before scene gradients load, and used as the browser theme colour." },
+        "scene_1": { "label": "Scene 1, shallowest" },
+        "scene_2": { "label": "Scene 2" },
+        "scene_3": { "label": "Scene 3" },
+        "scene_4": { "label": "Scene 4, deepest" },
+        "water_opacity": { "label": "Water layer strength", "info": "Scales the caustic light layers. Lower values calm the background." },
+        "bubble_count": { "label": "Bubble count", "info": "Bubbles are hidden below 760px for performance." }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{%- liquid
+  assign stat_blocks = section.blocks | where: 'type', 'stat'
+  assign rot_blocks = section.blocks | where: 'type', 'rotator_item'
+-%}
+<section class="sec" data-scene="{{ section.settings.scene_depth }}" data-rail-label="{{ section.settings.rail_label | default: 'Why' | escape }}">
+  <div class="wrap">
+    <div class="glass sec-pad">
+      <div class="proof">
+        <div class="proof-l rv">
+          {%- if section.settings.kicker != blank -%}<span class="kicker">{{ section.settings.kicker | escape }}</span>{%- endif -%}
+          {%- if section.settings.heading != blank -%}<h2 class="d2">{{ section.settings.heading }}</h2>{%- endif -%}
+          {%- if section.settings.body != blank -%}<div class="body-s proof-l__body">{{ section.settings.body }}</div>{%- endif -%}
+          {%- if section.settings.cta_label != blank -%}{%- render 'button', label: section.settings.cta_label, url: section.settings.cta_url, style: 'primary' -%}{%- endif -%}
+        </div>
+        {%- if section.settings.show_rotator and rot_blocks.size > 0 -%}
+          <product-rotator class="rot glass-2 rv rv-d2" data-interval="{{ section.settings.rotator_interval }}" aria-hidden="true">
+            <div class="frame" data-rot-frame>
+              {%- for block in rot_blocks -%}
+                {%- assign p = block.settings.product -%}
+                <span class="pimg rot__item{% if forloop.first %} on{% endif %}" data-rot-slide data-name="{{ p.title | default: 'Product' | escape }}" data-note="{{ block.settings.note | default: p.metafields.custom.short_benefit.value | escape }}" {{ block.shopify_attributes }}>
+                  {% render 'product-media', product: p, render_height: 196, sizes: '220px', loading: 'lazy' %}
+                </span>
+              {%- endfor -%}
+            </div>
+            <div class="cap" data-rot-cap>
+              <b data-rot-name>{{ rot_blocks.first.settings.product.title }}</b>
+              <span data-rot-note>{{ rot_blocks.first.settings.note }}</span>
+            </div>
+            <div class="dots" aria-hidden="true">
+              {%- for block in rot_blocks -%}<i class="{% if forloop.first %}on{% endif %}" data-rot-dot></i>{%- endfor -%}
+            </div>
+          </product-rotator>
+        {%- endif -%}
+      </div>
+      {%- if stat_blocks.size > 0 -%}
+        <div class="glass-2 stats proof-stats rv rv-d1">
+          {%- for block in stat_blocks -%}
+            <div class="stat" {{ block.shopify_attributes }}>
+              <span class="ring">{{ block.settings.value | escape }}</span>
+              <h3 class="stat__h">{{ block.settings.label | escape }}</h3>
+              <p class="stat__d">{{ block.settings.description | escape }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .proof { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; }
+  .proof-l__body { max-width: 40ch; margin: 14px 0 20px; }
+  .rot { border-radius: 22px; padding: 18px; }
+  .frame { position: relative; height: 206px; }
+  .rot__item { position: absolute; left: 50%; top: 50%; height: 196px; opacity: 0; transform: translate(-50%, -42%) scale(.94); transition: opacity .75s var(--ease), transform .75s var(--ease); }
+  .rot__item.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .rot__item .pimg { height: 196px; filter: drop-shadow(0 11px 17px rgba(0, 74, 66, .14)); }
+  .cap { min-height: 32px; text-align: center; margin-top: 8px; }
+  .cap b { display: block; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--surface); }
+  .cap span { font-size: 12px; color: var(--paper-3); }
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(75, 58, 143, .28); transition: .4s var(--ease); }
+  .dots i.on { background: var(--accent); width: 17px; border-radius: 999px; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 18px; border-radius: 20px; padding: 6px; }
+  .stat { text-align: center; padding: 18px 10px; }
+  .stat .ring { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; border: 1px solid var(--g-line); font-family: 'Outfit', sans-serif; font-size: 17px; font-weight: 800; color: var(--surface); background: rgba(255, 255, 255, .4); }
+  .stat__h { font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+  .stat__d { font-size: 11.4px; color: var(--paper-2); }
+  @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 900px) { .proof { grid-template-columns: 1.05fr .62fr; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Proof",
+  "max_blocks": 14,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Why it works" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "default": "<p>Plant power<br>that performs</p>" },
+    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Naturally derived surfactants lift grease and grime as effectively as synthetic cleaners, without the harsh residue.</p>" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "See the ingredients" },
+    { "type": "url", "id": "cta_url", "label": "Button link" },
+    { "type": "checkbox", "id": "show_rotator", "label": "Show product rotator", "default": true },
+    { "type": "range", "id": "rotator_interval", "label": "Rotator interval", "min": 1500, "max": 6000, "step": 100, "unit": "ms", "default": 2900 },
+    { "type": "text", "id": "rail_label", "label": "Progress rail label", "default": "Why" },
+    { "type": "select", "id": "scene_depth", "label": "Background scene", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ], "default": "3" }
+  ],
+  "blocks": [
+    { "type": "stat", "name": "Stat", "settings": [ { "type": "text", "id": "value", "label": "Value", "default": "99.9%" }, { "type": "text", "id": "label", "label": "Label", "default": "Germ kill" }, { "type": "text", "id": "description", "label": "Description", "default": "Tested against common household germs" } ] },
+    { "type": "rotator_item", "name": "Rotator product", "settings": [ { "type": "product", "id": "product", "label": "Product" }, { "type": "text", "id": "note", "label": "Note override" } ] }
+  ],
+  "presets": [
+    { "name": "Proof", "blocks": [ { "type": "stat", "settings": { "value": "99.9%", "label": "Germ kill", "description": "Tested against common household germs" } }, { "type": "stat", "settings": { "value": "0%", "label": "Sulphates", "description": "No SLS or SLES, ever" } }, { "type": "stat", "settings": { "value": "100%", "label": "Plant based", "description": "Naturally derived actives" } }, { "type": "stat", "settings": { "value": "4.8", "label": "Rated", "description": "Across 8,000+ verified reviews" } }, { "type": "rotator_item" }, { "type": "rotator_item" }, { "type": "rotator_item" } ] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+<section class="sec" data-scene="{{ section.settings.scene_depth }}" data-rail-label="{{ section.settings.rail_label | default: 'Ingredients' | escape }}">
+  <div class="wrap">
+    <div class="glass sec-pad rv">
+      {% render 'panel-head', heading: section.settings.heading, show_rule: section.settings.show_rule %}
+      <div class="ing ing--cols-{{ section.settings.columns }}">
+        {%- for block in section.blocks -%}
+          <div class="ing-i" {{ block.shopify_attributes }}>
+            <span class="ing-i__art">{% render 'icon', name: block.settings.icon, size: 84, stroke_width: 2 %}</span>
+            <h3 class="ing-i__h">{{ block.settings.name | escape }}</h3>
+            <p class="ing-i__b">{{ block.settings.benefit | escape }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .ing { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .ing-i { text-align: center; padding: 10px 8px; position: relative; }
+  .ing-i__art { display: grid; place-items: center; width: 88px; height: 88px; margin: 0 auto 10px; color: var(--leaf); }
+  .ing-i__art svg { width: 84px; height: 84px; }
+  .ing-i__h { font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--surface); margin-bottom: 6px; }
+  .ing-i__b { font-size: 12.2px; color: var(--paper-2); }
+  @media (min-width: 760px) {
+    .ing--cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .ing--cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .ing--cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .ing-i + .ing-i::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 1px; background: linear-gradient(180deg, transparent, rgba(75, 58, 143, .2), transparent); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ingredients",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Sourced from nature" },
+    { "type": "checkbox", "id": "show_rule", "label": "Show leaf divider", "default": true },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 6, "step": 1, "default": 5 },
+    { "type": "text", "id": "rail_label", "label": "Progress rail label", "default": "Ingredients" },
+    { "type": "select", "id": "scene_depth", "label": "Background scene", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ], "default": "2" }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "coconut", "label": "Coconut" }, { "value": "orange", "label": "Orange peel" }, { "value": "soapnut", "label": "Soap nut" }, { "value": "neem", "label": "Neem" }, { "value": "lemongrass", "label": "Lemongrass" }, { "value": "leaf", "label": "Leaf" } ], "default": "leaf" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Coconut" },
+        { "type": "text", "id": "benefit", "label": "Benefit", "default": "Gentle plant-based cleansing" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Ingredients", "blocks": [ { "type": "ingredient", "settings": { "icon": "coconut", "name": "Coconut", "benefit": "Gentle plant-based cleansing" } }, { "type": "ingredient", "settings": { "icon": "orange", "name": "Orange peel", "benefit": "Natural grease-cutting oils" } }, { "type": "ingredient", "settings": { "icon": "soapnut", "name": "Soap nut", "benefit": "Nature's own surfactant" } }, { "type": "ingredient", "settings": { "icon": "neem", "name": "Neem", "benefit": "Antibacterial protection" } }, { "type": "ingredient", "settings": { "icon": "lemongrass", "name": "Lemongrass", "benefit": "Fresh, lasting fragrance" } } ] }
+  ]
+}
+{% endschema %}

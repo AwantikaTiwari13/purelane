@@ -1,0 +1,14 @@
+{%- liquid
+  assign heading_tag = heading_tag | default: 'h2'
+  assign heading_size = heading_size | default: 'd2'
+  assign align = align | default: 'center'
+  assign show_rule = show_rule | default: true, allow_false: true
+-%}
+<div class="panel-head panel-head--{{ align }}{% if class != blank %} {{ class }}{% endif %}">
+  {%- if kicker != blank -%}<span class="kicker">{{ kicker | escape }}</span>{%- endif -%}
+  {%- if heading != blank -%}<{{ heading_tag }} class="{{ heading_size }}">{{ heading | escape }}</{{ heading_tag }}>{%- endif -%}
+  {%- if show_rule -%}
+    <div class="rule" aria-hidden="true"><i></i>{% render 'icon', name: 'leaf' %}<i></i></div>
+  {%- endif -%}
+  {%- if body != blank -%}<div class="lede">{{ body }}</div>{%- endif -%}
+</div>

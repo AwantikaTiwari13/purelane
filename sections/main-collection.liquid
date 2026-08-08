@@ -1,0 +1,34 @@
+<section class="sec collection-main">
+  <div class="wrap">
+    <div class="panel-head panel-head--center">
+      <h1 class="d2">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}<div class="lede">{{ collection.description }}</div>{%- endif -%}
+    </div>
+    {%- paginate collection.products by 16 -%}
+      {%- if collection.products.size > 0 -%}
+        <div class="shelf shelf--cols-4">
+          {%- for product in collection.products -%}
+            {% render 'card-product', product: product, image_height: 150, index: forloop.index %}
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}
+          <nav class="collection-main__pager" aria-label="Pagination">{{ paginate | default_pagination }}</nav>
+        {%- endif -%}
+      {%- else -%}
+        <p class="collection-main__empty">No products found.</p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .collection-main { padding-top: 60px; }
+  .collection-main__pager { text-align: center; margin-top: 28px; }
+  .collection-main__pager a, .collection-main__pager span { display: inline-block; padding: 6px 12px; color: var(--paper-2); }
+  .collection-main__pager .current { color: var(--accent); font-weight: 700; }
+  .collection-main__empty { text-align: center; color: var(--paper-3); padding: 40px 0; }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Collection", "settings": [] }
+{% endschema %}

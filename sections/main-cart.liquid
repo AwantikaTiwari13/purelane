@@ -1,0 +1,63 @@
+<section class="sec cart-main">
+  <div class="wrap">
+    <div class="panel-head panel-head--center"><h1 class="d2">Your cart</h1></div>
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="glass sec-pad cart-main__form">
+        <ul class="cart-main__items">
+          {%- for item in cart.items -%}
+            <li class="cart-main__item">
+              {%- if item.image -%}{{ item.image | image_url: width: 120 | image_tag: loading: 'lazy', widths: '80,120', class: 'cart-main__img', alt: item.title }}{%- endif -%}
+              <div class="cart-main__meta">
+                <a href="{{ item.url }}" class="cart-main__title">{{ item.product.title }}</a>
+                {%- unless item.variant.title contains 'Default' -%}<span class="cart-main__variant">{{ item.variant.title }}</span>{%- endunless -%}
+                <span class="cart-main__price">{{ item.final_price | money }}</span>
+              </div>
+              <div class="cart-main__qty">
+                <label for="qty-{{ item.index | plus: 1 }}" class="visually-hidden">Quantity for {{ item.product.title }}</label>
+                <input type="number" id="qty-{{ item.index | plus: 1 }}" name="updates[]" value="{{ item.quantity }}" min="0" class="cart-main__qty-input">
+                <a href="{{ item.url_to_remove }}" class="cart-main__remove">Remove</a>
+              </div>
+              <span class="cart-main__line">{{ item.final_line_price | money }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="cart-main__foot">
+          <div class="cart-main__subtotal"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
+          <div class="cart-main__actions">
+            <button type="submit" name="update" class="btn btn-ghost">Update</button>
+            <button type="submit" name="checkout" class="btn btn-primary">Checkout</button>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="glass sec-pad cart-main__empty">
+        <p>Your cart is empty.</p>
+        {% render 'button', label: 'Continue shopping', url: routes.all_products_collection_url, style: 'primary' %}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .cart-main { padding-top: 60px; }
+  .cart-main__items { list-style: none; }
+  .cart-main__item { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--g-line-2); }
+  .cart-main__img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; }
+  .cart-main__title { display: block; font-family: 'Outfit', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 13px; color: var(--surface); }
+  .cart-main__variant { display: block; font-size: 12px; color: var(--paper-3); }
+  .cart-main__price { display: block; font-size: 13px; color: var(--paper-2); margin-top: 2px; }
+  .cart-main__qty { display: flex; align-items: center; gap: 10px; grid-column: 2; }
+  .cart-main__qty-input { width: 56px; height: 38px; text-align: center; border-radius: 10px; border: 1px solid var(--g-line); background: rgba(255, 255, 255, .6); font-family: inherit; }
+  .cart-main__remove { font-size: 12px; color: var(--paper-3); text-decoration: underline; }
+  .cart-main__line { font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--surface); }
+  .cart-main__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px; }
+  .cart-main__subtotal { display: flex; align-items: baseline; gap: 10px; }
+  .cart-main__subtotal strong { font-family: 'Outfit', sans-serif; font-size: 24px; color: var(--surface); }
+  .cart-main__actions { display: flex; gap: 10px; }
+  .cart-main__empty { text-align: center; }
+  .cart-main__empty p { margin-bottom: 18px; color: var(--paper-2); }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

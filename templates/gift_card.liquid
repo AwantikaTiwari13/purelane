@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {%- assign gift_card_balance = gift_card.balance | money -%}
+    <title>{{ 'gift_cards.issued.title' | t: value: gift_card_balance, shop: shop.name }}</title>
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <style>
+      :root {
+        --ink: {{ settings.color_page }};
+        --surface: {{ settings.color_heading }};
+        --paper: {{ settings.color_body }};
+        --accent: {{ settings.color_accent }};
+        --brand: {{ settings.color_brand }};
+        --g-line: {{ settings.color_brand | color_modify: 'alpha', 0.16 }};
+        --r: {{ settings.corner_radius }}px;
+        --maxw: 1180px;
+      }
+
+      #qr-code {
+        width: 200px;
+        height: 200px;
+        margin: 24px auto 0;
+      }
+
+      #qr-code img {
+        display: block;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+      }
+    </style>
+
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  </head>
+
+  <body>
+    <main class="wrap sec" style="max-width:520px;padding-top:60px">
+      <div class="glass sec-pad" style="text-align:center">
+        <h1 class="d2">{{ shop.name }}</h1>
+
+        <p class="lede" style="margin:10px auto 20px">
+          Gift card
+        </p>
+
+        <div class="d1" style="color:var(--accent)">
+          {{ gift_card.balance | money }}
+        </div>
+
+        <div style="margin:24px 0;padding:16px;border:1px dashed var(--g-line);border-radius:var(--r)">
+          <code style="font-size:18px;letter-spacing:.1em">
+            {{ gift_card.code | format_code }}
+          </code>
+        </div>
+
+        {%- if gift_card.qr_identifier -%}
+          <div id="qr-code" aria-label="Gift card QR code"></div>
+
+          <script>
+            document.addEventListener('DOMContentLoaded', function () {
+              new QRCode(document.getElementById('qr-code'), {
+                text: {{ gift_card.qr_identifier | json }},
+                width: 200,
+                height: 200
+              });
+            });
+          </script>
+        {%- endif -%}
+
+        <a href="{{ shop.url }}" class="btn btn-primary" style="margin-top:16px">
+          Shop now
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

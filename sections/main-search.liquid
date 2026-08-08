@@ -1,0 +1,38 @@
+<section class="sec search-main">
+  <div class="wrap">
+    <div class="panel-head panel-head--center"><h1 class="d2">Search</h1></div>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-main__form">
+      <label for="search-input" class="visually-hidden">Search</label>
+      <input type="search" id="search-input" name="q" value="{{ search.terms | escape }}" placeholder="Search products" class="search-main__input">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <p class="search-main__count">{{ search.results_count }} results for "{{ search.terms | escape }}"</p>
+        {%- paginate search.results by 16 -%}
+          <div class="shelf shelf--cols-4">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}{% render 'card-product', product: item, index: forloop.index %}{%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- if paginate.pages > 1 -%}<nav class="collection-main__pager" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
+        {%- endpaginate -%}
+      {%- else -%}
+        <p class="search-main__empty">No results for "{{ search.terms | escape }}".</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .search-main { padding-top: 60px; }
+  .search-main__form { display: flex; gap: 9px; max-width: 480px; margin: 0 auto 28px; flex-wrap: wrap; }
+  .search-main__input { flex: 1; min-width: 200px; height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--g-line); background: rgba(255, 255, 255, .6); font-family: inherit; }
+  .search-main__input:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+  .search-main__count { text-align: center; color: var(--paper-3); margin-bottom: 20px; }
+  .search-main__empty { text-align: center; color: var(--paper-3); padding: 40px 0; }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

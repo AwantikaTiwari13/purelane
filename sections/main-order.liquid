@@ -1,0 +1,35 @@
+<section class="sec customer-sec">
+  <div class="wrap">
+    <div class="panel-head panel-head--center"><h1 class="d2">Order {{ order.name }}</h1></div>
+    <div class="glass sec-pad">
+      <p class="order__meta">Placed {{ order.created_at | date: '%d %B %Y' }} &middot; {{ order.financial_status_label }} &middot; {{ order.fulfillment_status_label }}</p>
+      <table class="order__table">
+        <thead><tr><th>Product</th><th>Qty</th><th>Total</th></tr></thead>
+        <tbody>
+          {%- for line in order.line_items -%}
+            <tr><td>{{ line.title }}</td><td>{{ line.quantity }}</td><td>{{ line.final_line_price | money }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2">Subtotal</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+          <tr><td colspan="2">Shipping</td><td>{{ order.shipping_price | money }}</td></tr>
+          <tr><td colspan="2"><strong>Total</strong></td><td><strong>{{ order.total_price | money }}</strong></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .customer-sec { padding-top: 60px; }
+  .order__meta { color: var(--paper-3); font-size: 13px; margin-bottom: 18px; }
+  .order__table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .order__table th { text-align: left; font-family: 'Outfit', sans-serif; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-3); padding: 8px 0; border-bottom: 1px solid var(--g-line); }
+  .order__table td { padding: 10px 0; border-bottom: 1px solid var(--g-line-2); color: var(--paper-2); }
+  .order__table tfoot td { border-bottom: none; }
+  .order__table strong { color: var(--surface); }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Order", "settings": [] }
+{% endschema %}

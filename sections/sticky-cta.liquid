@@ -1,0 +1,19 @@
+{%- if section.settings.enabled -%}
+  <div class="sticky">
+    <span class="lbl"><b>{{ section.settings.line_1 | escape }}</b><span>{{ section.settings.line_2 | escape }}</span></span>
+    {%- render 'button', label: section.settings.button_label, url: section.settings.button_url, style: 'primary', size: 'sm' -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Sticky CTA",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Enable", "default": true },
+    { "type": "text", "id": "line_1", "label": "Line 1", "default": "Pick any 3, pay \u20b9499" },
+    { "type": "text", "id": "line_2", "label": "Line 2", "default": "Free shipping, always" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Build bundle" },
+    { "type": "url", "id": "button_url", "label": "Button link" }
+  ]
+}
+{% endschema %}

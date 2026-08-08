@@ -1,0 +1,121 @@
+<section class="sec" data-scene="{{ section.settings.scene_depth }}" data-rail-label="{{ section.settings.rail_label | default: 'Bundles' | escape }}">
+  <div class="wrap">
+    {% render 'panel-head', kicker: section.settings.kicker, heading: section.settings.heading, body: section.settings.body %}
+    <div class="tiers">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign qty = block.settings.quantity | at_least: 1
+          assign price = block.settings.price | times: 100
+          assign compare = block.settings.compare_at | times: 100
+          assign per_unit = price | divided_by: qty
+          assign preview = block.settings.collection
+          assign five_class = ''
+          if qty >= 4
+            assign five_class = ' five'
+          endif
+          assign delay = ''
+          if forloop.index == 2
+            assign delay = ' rv-d2'
+          elsif forloop.index == 3
+            assign delay = ' rv-d3'
+          endif
+          if block.settings.best
+            assign btn_style = 'primary'
+            assign btn_icon = 'arrow-right'
+          else
+            assign btn_style = 'ghost'
+            assign btn_icon = ''
+          endif
+          assign btn_label = block.settings.cta_label | default: 'Choose this'
+        -%}
+        <article class="glass tier card-lift rv{{ delay }}{% if block.settings.best %} best{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.tag != blank -%}<span class="tag chip">{{ block.settings.tag | escape }}</span>{%- endif -%}
+          <div class="tierpix{{ five_class }}">
+            {%- if preview != blank and preview.products_count > 0 -%}
+              {%- for product in preview.products limit: qty -%}
+                {% render 'product-media', product: product, render_height: 62, sizes: '70px', loading: 'lazy' %}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for i in (1..qty) -%}
+                {%- assign ph = 'product-' | append: i -%}
+                <span class="pimg">{{ ph | placeholder_svg_tag: 'placeholder-svg' }}</span>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+          <div class="qty">{{ qty }}<small>Products</small></div>
+          <div class="price price--tier">
+            <strong>{{ price | money }}</strong>
+            {%- if compare > price -%}<s>{{ compare | money }}</s>{%- endif -%}
+          </div>
+          <p class="per-unit">{{ per_unit | money }} per product</p>
+          {%- if block.settings.benefits != blank -%}
+            <ul class="tier__benefits">
+              {%- assign lines = block.settings.benefits | newline_to_br | split: '<br />' -%}
+              {%- for line in lines -%}
+                {%- assign trimmed = line | strip -%}
+                {%- if trimmed != blank -%}<li>{% render 'icon', name: 'check', size: 14 %}<span>{{ trimmed | escape }}</span></li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- render 'button', label: btn_label, url: block.settings.cta_url, style: btn_style, icon: btn_icon, full_width: true -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .tiers { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .tier { padding: 24px 22px; display: flex; flex-direction: column; }
+  .tier .tag { align-self: flex-start; font-size: 9.5px; letter-spacing: .16em; padding: 5px 11px; margin-bottom: 14px; background: rgba(79, 125, 16, .12); border-color: rgba(79, 125, 16, .3); color: var(--leaf); }
+  .tierpix { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 78px; padding: 8px 10px; border-radius: 16px; background: linear-gradient(158deg, rgba(255, 255, 255, .5), rgba(236, 230, 247, .3)); border: 1px solid var(--g-line-2); margin-bottom: 16px; }
+  .tierpix .pimg { height: 62px; filter: drop-shadow(0 8px 12px rgba(0, 74, 66, .13)); }
+  .tierpix.five .pimg { height: 54px; }
+  .tier .qty { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 52px; line-height: .9; color: var(--surface); letter-spacing: -.03em; }
+  .tier .qty small { font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-3); display: block; margin-top: 6px; }
+  .price--tier { margin: 16px 0 4px; }
+  .price--tier strong { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; color: var(--accent); }
+  .price--tier s { font-size: 14px; color: var(--paper-3); font-weight: 500; margin-left: 8px; }
+  .per-unit { font-size: 12px; color: var(--paper-2); margin-bottom: 16px; }
+  .tier__benefits { list-style: none; margin-bottom: 20px; }
+  .tier__benefits li { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; color: var(--paper-2); padding: 5px 0; }
+  .tier__benefits li svg { color: var(--leaf); flex: 0 0 auto; margin-top: 2px; }
+  .tier .btn { margin-top: auto; }
+  .tier.best { border-color: rgba(201, 118, 29, .46); box-shadow: 0 22px 54px rgba(58, 44, 112, .13), 0 0 0 1px rgba(201, 118, 29, .24), var(--g-inset); }
+  @media (min-width: 760px) { .tiers { grid-template-columns: repeat(3, 1fr); } .tier .qty { font-size: 52px; } }
+  @media (max-width: 760px) { .tier .qty { font-size: 44px; } .tierpix { height: 70px; } .tierpix .pimg { height: 54px; } .tierpix.five .pimg { height: 46px; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bundle tiers",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Build your bundle" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The more you add, the more you save" },
+    { "type": "richtext", "id": "body", "label": "Body" },
+    { "type": "text", "id": "rail_label", "label": "Progress rail label", "default": "Bundles" },
+    { "type": "select", "id": "scene_depth", "label": "Background scene", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ], "default": "3" }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Tier",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Starter" },
+        { "type": "range", "id": "quantity", "label": "Product count", "min": 1, "max": 8, "step": 1, "default": 2 },
+        { "type": "number", "id": "price", "label": "Price", "default": 349 },
+        { "type": "number", "id": "compare_at", "label": "Compare at price", "default": 598 },
+        { "type": "collection", "id": "collection", "label": "Preview collection" },
+        { "type": "textarea", "id": "benefits", "label": "Benefits", "info": "One per line.", "default": "Mix any products\nFree shipping" },
+        { "type": "checkbox", "id": "best", "label": "Highlight", "default": false },
+        { "type": "text", "id": "cta_label", "label": "Button label", "default": "Choose this" },
+        { "type": "url", "id": "cta_url", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Bundle tiers", "blocks": [ { "type": "tier", "settings": { "tag": "Starter", "quantity": 2, "price": 349, "compare_at": 598 } }, { "type": "tier", "settings": { "tag": "Most popular", "quantity": 3, "price": 499, "compare_at": 897, "best": true } }, { "type": "tier", "settings": { "tag": "Whole home", "quantity": 5, "price": 799, "compare_at": 1495 } } ] }
+  ]
+}
+{% endschema %}

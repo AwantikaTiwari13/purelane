@@ -1,0 +1,46 @@
+<section class="sec customer-sec">
+  <div class="wrap">
+    <div class="glass sec-pad customer-sec__inner">
+      <div id="login" class="customer-sec__panel">
+        <div class="panel-head panel-head--center"><h1 class="d2">Log in</h1></div>
+        {%- form 'customer_login', class: 'customer-form' -%}
+          {%- if form.errors -%}<p class="customer-form__msg customer-form__msg--err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <div class="customer-form__row"><label for="login-email">Email</label><input type="email" id="login-email" name="customer[email]" autocomplete="email" required></div>
+          <div class="customer-form__row"><label for="login-password">Password</label><input type="password" id="login-password" name="customer[password]" autocomplete="current-password" required></div>
+          <button type="submit" class="btn btn-primary btn--full">Log in</button>
+          <div class="customer-form__links"><a href="#recover">Forgot your password?</a><a href="{{ routes.account_register_url }}">Create account</a></div>
+        {%- endform -%}
+      </div>
+      <div id="recover" class="customer-sec__panel customer-sec__panel--recover">
+        <div class="panel-head panel-head--center"><h1 class="d2">Reset password</h1></div>
+        {%- form 'recover_customer_password', class: 'customer-form' -%}
+          {%- if form.posted_successfully? -%}<p class="customer-form__msg customer-form__msg--ok" role="status">We've sent you a reset link.</p>{%- endif -%}
+          <div class="customer-form__row"><label for="recover-email">Email</label><input type="email" id="recover-email" name="email" autocomplete="email" required></div>
+          <button type="submit" class="btn btn-primary btn--full">Send reset link</button>
+          <div class="customer-form__links"><a href="#login">Back to login</a></div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .customer-sec { padding-top: 60px; }
+  .customer-sec__inner { max-width: 420px; margin: 0 auto; }
+  .customer-sec__panel--recover { display: none; }
+  #recover:target { display: block; }
+  .customer-sec__inner:has(#recover:target) #login { display: none; }
+  .customer-form__row { margin-bottom: 16px; }
+  .customer-form__row label { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-3); margin-bottom: 6px; }
+  .customer-form__row input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--g-line); background: rgba(255, 255, 255, .6); font-family: inherit; font-size: 14px; color: var(--paper); }
+  .customer-form__row input:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; border-color: var(--accent); }
+  .customer-form__msg { margin-bottom: 16px; font-size: 13px; }
+  .customer-form__msg--ok { color: var(--leaf); }
+  .customer-form__msg--err { color: #b3261e; }
+  .customer-form__links { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13px; }
+  .customer-form__links a { color: var(--accent); }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Login", "settings": [] }
+{% endschema %}

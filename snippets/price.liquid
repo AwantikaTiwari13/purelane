@@ -1,0 +1,36 @@
+{%- liquid
+  assign variant = variant | default: 'card'
+  assign show_savings = show_savings | default: 'percent'
+  assign has_discount = false
+  if compare_at_price != blank and compare_at_price > price
+    assign has_discount = true
+    assign saved_amount = compare_at_price | minus: price
+    assign saved_percent = saved_amount | times: 100.0 | divided_by: compare_at_price | round
+  endif
+  assign show_chip = false
+  if has_discount and show_savings != 'none'
+    assign show_chip = true
+  endif
+-%}
+{%- case variant -%}
+  {%- when 'hero' -%}
+    <span class="val{% if class != blank %} {{ class }}{% endif %}">
+      <strong>{{ price | money }}</strong>
+      {%- if has_discount -%}<s>{{ compare_at_price | money }}</s>{%- endif -%}
+    </span>
+    {%- if show_chip -%}
+      <span class="cut chip">
+        {%- if show_savings == 'amount' -%}{{ savings_prefix | default: 'Save' }} {{ saved_amount | money }}{%- else -%}{{ saved_percent }}% off{%- endif -%}
+      </span>
+    {%- endif -%}
+  {%- else -%}
+    <div class="price price--{{ variant }}{% if class != blank %} {{ class }}{% endif %}">
+      <strong>{{ price | money }}</strong>
+      {%- if has_discount -%}<s>{{ compare_at_price | money }}</s>{%- endif -%}
+      {%- if show_chip -%}
+        <em class="chip">
+          {%- if show_savings == 'amount' -%}{{ savings_prefix | default: 'Save' }} {{ saved_amount | money }}{%- else -%}{{ saved_percent }}% off{%- endif -%}
+        </em>
+      {%- endif -%}
+    </div>
+{%- endcase -%}

@@ -1,0 +1,26 @@
+{%- if section.blocks.size > 0 -%}
+  {%- capture ticker_items -%}
+    {%- for block in section.blocks -%}
+      <span class="ticker__item" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}{% if block.settings.highlight != blank %} <b>{{ block.settings.highlight | escape }}</b>{% endif %}</span>
+    {%- endfor -%}
+  {%- endcapture -%}
+  <div class="ticker" aria-hidden="true">
+    {% render 'marquee', content: ticker_items, duration: section.settings.duration, gap: 40, pause_on_hover: false %}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement ticker",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "range", "id": "duration", "label": "Scroll duration", "min": 15, "max": 60, "step": 5, "unit": "s", "default": 30 }
+  ],
+  "blocks": [
+    { "type": "message", "name": "Message", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Free shipping" }, { "type": "text", "id": "highlight", "label": "Highlighted text", "default": "on every bundle across India" } ] }
+  ],
+  "presets": [
+    { "name": "Announcement ticker", "blocks": [ { "type": "message", "settings": { "text": "Free shipping", "highlight": "on every bundle across India" } }, { "type": "message", "settings": { "text": "Plant-based formulas", "highlight": "safe for kids & pets" } }, { "type": "message", "settings": { "text": "COD available", "highlight": "on all orders" } }, { "type": "message", "settings": { "text": "Loved by 12 lakh+ homes", "highlight": "4.8 star rated" } } ] }
+  ]
+}
+{% endschema %}

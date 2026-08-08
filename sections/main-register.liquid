@@ -1,0 +1,20 @@
+<section class="sec customer-sec">
+  <div class="wrap">
+    <div class="glass sec-pad customer-sec__inner">
+      <div class="panel-head panel-head--center"><h1 class="d2">Create account</h1></div>
+      {%- form 'create_customer', class: 'customer-form' -%}
+        {%- if form.errors -%}<p class="customer-form__msg customer-form__msg--err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <div class="customer-form__row"><label for="reg-first">First name</label><input type="text" id="reg-first" name="customer[first_name]" autocomplete="given-name"></div>
+        <div class="customer-form__row"><label for="reg-last">Last name</label><input type="text" id="reg-last" name="customer[last_name]" autocomplete="family-name"></div>
+        <div class="customer-form__row"><label for="reg-email">Email</label><input type="email" id="reg-email" name="customer[email]" autocomplete="email" required></div>
+        <div class="customer-form__row"><label for="reg-password">Password</label><input type="password" id="reg-password" name="customer[password]" autocomplete="new-password" required></div>
+        <button type="submit" class="btn btn-primary btn--full">Create account</button>
+        <div class="customer-form__links"><a href="{{ routes.account_login_url }}">Already have an account?</a></div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Register", "settings": [] }
+{% endschema %}

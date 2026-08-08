@@ -1,0 +1,21 @@
+{%- liquid
+  assign duration = duration | default: 30
+  assign gap = gap | default: 40
+  assign pause_on_hover = pause_on_hover | default: true, allow_false: true
+  assign wrap_class = 'marquee'
+  if mask
+    assign wrap_class = wrap_class | append: ' marquee--mask'
+  endif
+  if pause_on_hover
+    assign wrap_class = wrap_class | append: ' marquee--pausable'
+  endif
+  if class != blank
+    assign wrap_class = wrap_class | append: ' ' | append: class
+  endif
+-%}
+<div class="{{ wrap_class }}" style="--marq-dur: {{ duration }}s; --marq-gap: {{ gap }}px;">
+  <div class="marquee__track{% if track_class != blank %} {{ track_class }}{% endif %}">
+    {{ content }}
+    <div class="marquee__dupe" aria-hidden="true">{{ content }}</div>
+  </div>
+</div>

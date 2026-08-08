@@ -1,0 +1,89 @@
+<section class="sec revband" id="reviews" data-scene="{{ section.settings.scene_depth }}" data-rail-label="{{ section.settings.rail_label | default: 'Reviews' | escape }}">
+  <h2 class="visually-hidden">{{ section.settings.heading | default: 'Customer reviews' | escape }}</h2>
+  <div class="wrap">
+    <div class="revhead rv">
+      {%- if section.settings.kicker != blank -%}<span class="kicker">{{ section.settings.kicker | escape }}</span>{%- endif -%}
+      {%- if section.settings.stat_1_value != blank -%}
+        <span class="agg">{% render 'stars', rating: 5 %} <b>{{ section.settings.stat_1_value | escape }}</b> {{ section.settings.stat_1_label | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.stat_2_value != blank -%}
+        <span class="agg">{{ section.settings.stat_2_label_pre | escape }} <b>{{ section.settings.stat_2_value | escape }}</b> {{ section.settings.stat_2_label | escape }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if section.blocks.size > 0 -%}
+    {%- capture cards -%}
+      {%- for block in section.blocks -%}
+        <article class="glass-2 rcard" {{ block.shopify_attributes }}>
+          <div class="rcard__stars">{% render 'stars', rating: block.settings.rating %}</div>
+          {%- if block.settings.headline != blank -%}<h3 class="rcard__h">{{ block.settings.headline | escape }}</h3>{%- endif -%}
+          {%- if block.settings.quote != blank -%}<p class="rcard__q">{{ block.settings.quote | escape }}</p>{%- endif -%}
+          <div class="who">
+            {%- if block.settings.verified -%}{% render 'icon', name: 'check', size: 14, stroke_width: 3 %}{%- endif -%}
+            <b>{{ block.settings.author | escape }}</b>
+            {%- if block.settings.product != blank -%}<span>&middot; {{ block.settings.product.title | escape }}</span>{%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    {%- endcapture -%}
+    <div class="revrail" role="region" aria-label="Customer reviews">
+      {% render 'marquee', content: cards, duration: section.settings.duration, gap: 12, pause_on_hover: true, mask: true, track_class: 'revtrack' %}
+    </div>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .revband { overflow: hidden; }
+  .revhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; margin-bottom: 20px; }
+  .revhead .agg { font-size: 13px; color: var(--paper-2); display: inline-flex; align-items: center; gap: 6px; }
+  .revhead .agg b { font-family: 'Outfit', sans-serif; font-size: 16px; color: var(--accent); }
+  .revhead .stars__glyphs { color: var(--leaf); }
+  .revrail { position: relative; }
+  .revtrack { gap: 12px; }
+  .rcard { flex: 0 0 284px; border-radius: 18px; padding: 15px 17px; }
+  .rcard__stars .stars__glyphs { color: var(--leaf); font-size: 13px; }
+  .rcard__h { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--surface); margin: 8px 0 7px; }
+  .rcard__q { font-size: 13px; color: var(--paper-2); line-height: 1.55; margin-bottom: 12px; }
+  .who { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--paper-3); }
+  .who svg { color: var(--leaf); flex: 0 0 auto; }
+  .who b { color: var(--surface); font-weight: 700; }
+  @media (max-width: 760px) { .rcard { flex: 0 0 250px; } .revtrack { animation-duration: 40s; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Review marquee",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Accessible heading", "info": "Read by screen readers; not shown visually.", "default": "Customer reviews" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "That's what they said" },
+    { "type": "header", "content": "Aggregate stats" },
+    { "type": "text", "id": "stat_1_value", "label": "Stat 1 value", "default": "4.8" },
+    { "type": "text", "id": "stat_1_label", "label": "Stat 1 label", "default": "from 8,000+ reviews" },
+    { "type": "text", "id": "stat_2_label_pre", "label": "Stat 2 prefix", "default": "Loved by" },
+    { "type": "text", "id": "stat_2_value", "label": "Stat 2 value", "default": "12 lakh+" },
+    { "type": "text", "id": "stat_2_label", "label": "Stat 2 label", "default": "homes" },
+    { "type": "header", "content": "Motion" },
+    { "type": "range", "id": "duration", "label": "Scroll duration", "min": 20, "max": 90, "step": 2, "unit": "s", "default": 52 },
+    { "type": "text", "id": "rail_label", "label": "Progress rail label", "default": "Reviews" },
+    { "type": "select", "id": "scene_depth", "label": "Background scene", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ], "default": "1" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "headline", "label": "Headline", "default": "Works like a charm" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Finally an eco option that cleans as well as the chemical detergent I used for years." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Anita" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "checkbox", "id": "verified", "label": "Verified buyer", "default": true }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Review marquee", "blocks": [ { "type": "testimonial", "settings": { "headline": "Works like a charm", "quote": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.", "author": "Anita" } }, { "type": "testimonial", "settings": { "headline": "Best dishwash ever", "quote": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.", "author": "Priya" } }, { "type": "testimonial", "settings": { "headline": "Great product, great packaging", "quote": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.", "author": "Sunita" } }, { "type": "testimonial", "settings": { "headline": "Dog friendly", "quote": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.", "author": "Rohit S." } }, { "type": "testimonial", "settings": { "headline": "Sparkling taps again", "quote": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.", "author": "Verified buyer" } } ] }
+  ]
+}
+{% endschema %}

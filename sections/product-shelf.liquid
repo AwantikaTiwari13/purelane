@@ -1,0 +1,330 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.products_to_show
+-%}
+
+{% render 'panel-head',
+  kicker: section.settings.kicker,
+  heading: section.settings.heading,
+  body: section.settings.body
+%}
+
+<div class="shelf shelf--cols-{{ section.settings.columns }}">
+
+  {%- if collection != blank and collection.products_count > 0 -%}
+
+    {%- for product in collection.products limit: limit -%}
+
+      {% render 'card-product',
+        product: product,
+        show_badge: section.settings.show_badge,
+        show_rating: section.settings.show_rating,
+        show_compare_at: section.settings.show_compare_at,
+        quick_add: section.settings.quick_add,
+        image_height: 150,
+        index: forloop.index
+      %}
+
+    {%- endfor -%}
+
+  {%- else -%}
+
+    {%- for i in (1..limit) -%}
+
+      {%- assign placeholder_index = i | modulo: 6 -%}
+
+      {%- case placeholder_index -%}
+        {%- when 0 -%}
+          {%- assign ph = 'product-6' -%}
+        {%- when 1 -%}
+          {%- assign ph = 'product-1' -%}
+        {%- when 2 -%}
+          {%- assign ph = 'product-2' -%}
+        {%- when 3 -%}
+          {%- assign ph = 'product-3' -%}
+        {%- when 4 -%}
+          {%- assign ph = 'product-4' -%}
+        {%- when 5 -%}
+          {%- assign ph = 'product-5' -%}
+      {%- endcase -%}
+
+      <article class="glass card card-lift rv">
+
+        <div class="shot">
+          {{ ph | placeholder_svg_tag: 'placeholder-svg pimg' }}
+        </div>
+
+        <h3 class="card__title">
+          <a href="#">Example product</a>
+        </h3>
+
+        <div class="pr">
+          {% render 'price',
+            variant: 'card',
+            price: 19900,
+            compare_at_price: 29900,
+            show_savings: 'percent'
+          %}
+        </div>
+
+        <button type="button" class="btn btn-ghost btn--full">
+          Add to cart
+        </button>
+
+      </article>
+
+    {%- endfor -%}
+
+  {%- endif -%}
+
+</div>
+
+{% stylesheet %}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card .shot {
+  height: 150px;
+  border-radius: 14px;
+  background: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, .5),
+    rgba(236, 230, 247, .3)
+  );
+  border: 1px solid var(--g-line-2);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 13px;
+}
+
+.card .shot .pimg {
+  height: 108px;
+  filter: drop-shadow(0 9px 14px rgba(0, 74, 66, .15));
+}
+
+.card .shot a {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.card .pill {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 2;
+  font-size: 8.5px;
+  letter-spacing: .13em;
+  padding: 4px 8px;
+  background: rgba(201, 118, 29, .16);
+  border-color: rgba(201, 118, 29, .34);
+  color: var(--leaf);
+}
+
+.card__title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--surface);
+  line-height: 1.2;
+  margin-bottom: 7px;
+}
+
+.card .rate {
+  font-size: 11px;
+  color: var(--paper-3);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.card .rate .stars__glyphs {
+  color: var(--leaf);
+  font-size: 11px;
+}
+
+.card .rate .stars__value {
+  color: var(--accent);
+}
+
+.card .pr {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card .price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.card .price strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--surface);
+}
+
+.card .price s {
+  font-size: 12.5px;
+  color: var(--paper-3);
+}
+
+.card .price em {
+  font-size: 10px;
+  letter-spacing: .08em;
+  color: var(--accent);
+  padding: 2px 6px;
+}
+
+.card__form {
+  margin-top: 0;
+}
+
+@media (min-width: 860px) {
+
+  .shelf--cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .shelf--cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .shelf--cols-5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product shelf",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by 30,000 homes"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 4,
+      "max": 12,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns (desktop)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show badge",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show rating",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare_at",
+      "label": "Show compare-at price",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "quick_add",
+      "label": "Enable quick add",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rail_label",
+      "label": "Progress rail label",
+      "default": "Shop"
+    },
+    {
+      "type": "select",
+      "id": "scene_depth",
+      "label": "Background scene",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product shelf"
+    }
+  ]
+}
+{% endschema %}

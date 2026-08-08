@@ -1,0 +1,22 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-ticker": {
+      "type": "announcement-ticker",
+      "blocks": {
+        "m1": { "type": "message", "settings": { "text": "Free shipping", "highlight": "on every bundle across India" } },
+        "m2": { "type": "message", "settings": { "text": "Plant-based formulas", "highlight": "safe for kids & pets" } },
+        "m3": { "type": "message", "settings": { "text": "COD available", "highlight": "on all orders" } },
+        "m4": { "type": "message", "settings": { "text": "Loved by 12 lakh+ homes", "highlight": "4.8 star rated" } }
+      },
+      "block_order": ["m1", "m2", "m3", "m4"],
+      "settings": { "duration": 30 }
+    },
+    "header": {
+      "type": "header",
+      "settings": { "show_search": true, "show_account": true }
+    }
+  },
+  "order": ["announcement-ticker", "header"]
+}

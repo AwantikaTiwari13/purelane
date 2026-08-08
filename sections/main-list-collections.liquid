@@ -1,0 +1,35 @@
+<section class="sec customer-sec">
+  <div class="wrap">
+    <div class="panel-head panel-head--center"><h1 class="d2">Collections</h1></div>
+    <div class="cats cats--cols-4">
+      {%- for collection in collections -%}
+        <a class="glass cat card-lift rv" href="{{ collection.url }}">
+          <span class="cat__ph">
+            {%- if collection.featured_image -%}
+              {% render 'product-media', image: collection.featured_image, render_height: 176, sizes: '(max-width: 900px) 45vw, 260px', loading: 'lazy' %}
+            {%- else -%}
+              <span class="pimg pimg--placeholder">{% render 'icon', name: 'box' %}</span>
+            {%- endif -%}
+          </span>
+          <span class="cat__txt"><span class="cat__h">{{ collection.title | escape }}</span></span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .customer-sec { padding-top: 60px; }
+  .cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cat { padding: 0; display: flex; flex-direction: column; }
+  .cat__ph { position: relative; height: 194px; display: flex; align-items: flex-end; justify-content: center; padding: 14px 12px 0; overflow: hidden; }
+  .cat__ph .pimg { height: 176px; }
+  .cat__ph .pimg--placeholder { height: 140px; aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--g-line); border-radius: var(--r-sm); color: var(--leaf); }
+  .cat__txt { padding: 14px 16px 18px; border-top: 1px solid var(--g-line-2); }
+  .cat__h { display: block; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--surface); }
+  @media (min-width: 900px) { .cats--cols-4 { grid-template-columns: repeat(4, 1fr); } }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

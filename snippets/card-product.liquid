@@ -1,0 +1,64 @@
+{%- liquid
+  assign show_badge = show_badge | default: true, allow_false: true
+  assign show_rating = show_rating | default: true, allow_false: true
+  assign show_compare_at = show_compare_at | default: true, allow_false: true
+  assign quick_add = quick_add | default: true, allow_false: true
+  assign image_height = image_height | default: 150
+  assign badge = product.metafields.custom.badge.value
+  if badge == blank
+    if product.tags contains 'Best seller'
+      assign badge = 'Best seller'
+    elsif product.tags contains 'Top rated'
+      assign badge = 'Top rated'
+    elsif product.tags contains 'New'
+      assign badge = 'New'
+    endif
+  endif
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+  assign delay_class = ''
+  if index != blank
+    assign d = index | modulo: 4
+    if d == 1
+      assign delay_class = ' rv-d1'
+    elsif d == 2
+      assign delay_class = ' rv-d2'
+    elsif d == 3
+      assign delay_class = ' rv-d3'
+    endif
+  endif
+  assign show_savings_mode = 'none'
+  if show_compare_at
+    assign show_savings_mode = 'percent'
+  endif
+-%}
+<article class="glass card card-lift rv{{ delay_class }}">
+  <div class="shot">
+    {%- if show_badge and badge != blank -%}<span class="pill chip">{{ badge | escape }}</span>{%- endif -%}
+    <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {% render 'product-media', product: product, render_height: image_height, sizes: '(max-width: 860px) 45vw, 260px', loading: 'lazy' %}
+    </a>
+  </div>
+  <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+  {%- if show_rating and rating != blank -%}
+    <div class="rate">
+      {% render 'stars', rating: rating, show_value: true %}
+      {%- if rating_count != blank -%}<span>&middot; {{ rating_count }} reviews</span>{%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="pr">
+    {%- render 'price', variant: 'card', price: product.price, compare_at_price: product.compare_at_price, show_savings: show_savings_mode -%}
+  </div>
+  {%- if quick_add -%}
+    {%- if product.has_only_default_variant and product.available -%}
+      {%- form 'product', product, class: 'card__form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="btn btn-ghost btn--full">Add to cart</button>
+      {%- endform -%}
+    {%- elsif product.available -%}
+      {%- render 'button', label: 'Choose options', url: product.url, style: 'ghost', full_width: true -%}
+    {%- else -%}
+      <button type="button" class="btn btn-ghost btn--full" disabled>Sold out</button>
+    {%- endif -%}
+  {%- endif -%}
+</article>

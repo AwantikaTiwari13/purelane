@@ -1,0 +1,19 @@
+{%- liquid
+  assign size = size | default: 'default'
+  assign url = url | default: routes.root_url
+  assign name = settings.brand_name | default: shop.name
+  assign tagline = settings.brand_tagline | default: 'Clean, simply'
+-%}
+<a class="brand brand--{{ size }}{% if class != blank %} {{ class }}{% endif %}" href="{{ url }}" aria-label="{{ name | escape }}">
+  <span class="mark">
+    {%- if settings.logo != blank -%}
+      {{ settings.logo | image_url: width: 80 | image_tag: loading: 'eager', alt: name, widths: '40,80' }}
+    {%- else -%}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+    {%- endif -%}
+  </span>
+  <span class="brand__text">
+    <span class="n1">{{ name | escape }}</span>
+    <span class="n2">{{ tagline | escape }}</span>
+  </span>
+</a>
